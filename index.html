@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo"><span class="logo-dot">●</span> Pulse</div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Main</div>
+        <a class="nav-item active" href="#">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="1" y="1" width="6" height="6" rx="1"/>
+            <rect x="9" y="1" width="6" height="6" rx="1"/>
+            <rect x="1" y="9" width="6" height="6" rx="1"/>
+            <rect x="9" y="9" width="6" height="6" rx="1"/>
+          </svg>
+          Overview
+        </a>
+        <a class="nav-item" href="#">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12l3-4 3 2 3-5 3 3"/>
+          </svg>
+          Analytics
+        </a>
+        <a class="nav-item" href="#">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor">
+            <circle cx="8" cy="6" r="3"/>
+            <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+          </svg>
+          Customers
+        </a>
+        <a class="nav-item" href="#">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="1" y="3" width="14" height="10" rx="1.5"/>
+            <path d="M1 6h14"/>
+          </svg>
+          Orders
+        </a>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-label">Settings</div>
+        <a class="nav-item" href="#">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="8" cy="8" r="2.5"/>
+            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar-row">
+          <div class="avatar">AJ</div>
+          <div>
+            <div class="avatar-name">Alex J.</div>
+            <div class="avatar-role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <header class="topbar">
+        <h1 class="page-title">Overview</h1>
+        <div class="topbar-right">
+          <div class="search">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="7" cy="7" r="5"/>
+              <path d="M11 11l3 3"/>
+            </svg>
+            Search...
+          </div>
+          <span class="badge" id="alertBadge">3 alerts</span>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Total revenue</div>
+            <div class="kpi-value" id="kpi-revenue">$84,320</div>
+            <div class="kpi-delta delta-up">↑ 12.4% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Active users</div>
+            <div class="kpi-value" id="kpi-users">5,214</div>
+            <div class="kpi-delta delta-up">↑ 8.1% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">New orders</div>
+            <div class="kpi-value" id="kpi-orders">1,043</div>
+            <div class="kpi-delta delta-dn">↓ 3.2% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Conversion rate</div>
+            <div class="kpi-value" id="kpi-conversion">3.6%</div>
+            <div class="kpi-delta delta-up">↑ 0.4% vs last month</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Revenue over time</span>
+              <div class="legend">
+                <span class="leg-item"><span class="leg-dot" style="background:#378add"></span>Revenue</span>
+                <span class="leg-item"><span class="leg-dot" style="background:#9FE1CB"></span>Target</span>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height:200px">
+              <canvas id="lineChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Traffic sources</span>
+            </div>
+            <div class="chart-wrap" style="height:180px;display:flex;align-items:center;justify-content:center">
+              <canvas id="donutChart"></canvas>
+            </div>
+            <div class="legend legend--centered">
+              <span class="leg-item"><span class="leg-dot" style="background:#378add"></span>Organic 42%</span>
+              <span class="leg-item"><span class="leg-dot" style="background:#5DCAA5"></span>Direct 28%</span>
+              <span class="leg-item"><span class="leg-dot" style="background:#EF9F27"></span>Referral 18%</span>
+              <span class="leg-item"><span class="leg-dot" style="background:#D85A30"></span>Paid 12%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="bottom-row">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Orders by category</span>
+            </div>
+            <div class="chart-wrap" style="height:180px">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recent transactions</span>
+            </div>
+            <table id="txTable">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
